@@ -22,4 +22,11 @@ public class HomeController {
             "name", "Simanto"
         );
     }
+
+    @GetMapping("/firm")
+    public Map<String, Object> firm(){
+        return Map.of(
+            "Firm_Name", "Abhijit"
+        );
+    }
 }

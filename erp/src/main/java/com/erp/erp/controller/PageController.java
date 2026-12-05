@@ -15,4 +15,9 @@ public class PageController {
     public String employee() {
         return "forward:/employee.html";
     }
+
+    @GetMapping("/firm")
+    public String firm(){
+        return "forward:/firm.html";
+    }
 }

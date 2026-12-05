@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Firm Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/employee">Employee</a>
+        <a href="/firm">Firm</a>
+    </nav>
+
+    <div class="container">
+        <h1>Firm Management</h1>
+
+        <p>Firm Name:</p>
+        <h2 id="firmName">Loading...</h2>
+    </div>
+
+    <script>
+        fetch("/api/firm")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("firmName").textContent =
+                    data.Firm_Name;
+            });
+    </script>
+
+</body>
+</html>

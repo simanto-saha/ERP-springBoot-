@@ -2,37 +2,30 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>ERP Dashboard</title>
+    <title>ERP Home</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
-    <h1>ERP Management System</h1>
-    <p id="message">Loading...</p>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/employee">Employee</a>
+        <a href="/firm">Firm</a>
+    </nav>
 
-    <div class="dashboard">
-
-        <div class="card">
-            <h3>Total Employees</h3>
-            <h2 id="employees">0</h2>
-        </div>
-
-        <div class="card">
-            <h3>Total Products</h3>
-            <h2 id="products">0</h2>
-        </div>
-
-        <div class="card">
-            <h3>Total Sales</h3>
-            <h2 id="sales">0</h2>
-        </div>
-
+    <div class="container">
+        <h1>ERP Dashboard</h1>
+        <p id="message">Loading...</p>
     </div>
 
-    <button onclick="loadDashboard()">
-        Refresh Data
-    </button>
+    <script>
+        fetch("/api/home")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("message").textContent =
+                    data.Message;
+            });
+    </script>
 
-    <script src="/js/script.js"></script>
 </body>
 </html>
